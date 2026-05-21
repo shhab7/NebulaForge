@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NebulaForge — Neural AI Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Syne:wght@300;400;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+
+/* ══════════════════════════════════════════════════════════════
+   hero.html — Page-specific styles only
+   shared.css handles: reset, variables, navbar, footer, buttons,
+   glass-card, section, animations (fadeSlideUp, pulse, glowPulse,
+   spin3d, dashFlow, floatY, fadeIn)
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── HERO LAYOUT ─────────────────────────────────────────────── */
+.hero {
+  position: relative; z-index: 10;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0 clamp(1.5rem, 6vw, 5rem);
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+/* ── LEFT COPY ───────────────────────────────────────────────── */
+.hero-copy {
+  max-width: 580px;
+  padding: 6rem 0 4rem;
+}
+
+/* Badge */
+.badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.67rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 1.8rem;
+  border: 1px solid rgba(57,255,106,0.3);
+  padding: 0.3rem 1rem;
+  background: rgba(57,255,106,0.06);
+  clip-path: polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);
+  animation: fadeSlideUp .5s ease both;
+}
+.badge-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Headline */
+.hero-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-weight: 900; line-height: 1.08; letter-spacing: 0.03em;
+  margin-bottom: 1.4rem;
+  animation: fadeSlideUp .6s .08s ease both;
+}
+.h-dim    { color: rgba(232,238,248,0.28); display: block; }
+.h-white  { color: #fff; display: block; text-shadow: 0 0 50px rgba(0,245,255,0.35); }
+.h-accent {
+  display: block;
+  background: linear-gradient(90deg, var(--cyan) 0%, var(--purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Description */
+.hero-desc {
+  font-size: clamp(0.88rem, 1.2vw, 1rem);
+  line-height: 1.8; color: var(--muted);
+  max-width: 460px; margin-bottom: 2.2rem;
+  animation: fadeSlideUp .6s .16s ease both;
+}
+
+/* CTA row */
+.hero-actions {
+  display: flex; gap: 0.9rem; flex-wrap: wrap;
+  animation: fadeSlideUp .6s .24s ease both;
+}
+
+/* Stats */
+.stats-row {
+  display: flex; gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: 3rem;
+  animation: fadeSlideUp .6s .32s ease both;
+}
+.stat-item {
+  border-left: 2px solid rgba(0,245,255,0.25);
+  padding-left: 1rem;
+}
+.stat-num {
+  font-family: var(--font-display); font-size: 1.55rem; font-weight: 700;
+  color: var(--cyan);
+  text-shadow: 0 0 24px rgba(0,245,255,0.4);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(232,238,248,0.3); margin-top: 0.3rem;
+}
+
+/* ── RIGHT VISUAL CONTAINER ──────────────────────────────────── */
+.hero-visual {
+  position: relative;
+  height: clamp(480px, 65vh, 620px);
+  animation: fadeIn .8s .2s ease both;
+}
+
+/* ── MAIN GLASS PANEL ────────────────────────────────────────── */
+.main-panel {
+  position: absolute; inset: 0;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  padding: clamp(1rem, 2vw, 1.6rem);
+  box-shadow: 0 0 60px rgba(0,245,255,0.04),
+              inset 0 1px 0 rgba(255,255,255,0.07);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+/* Scanline overlay on panel */
+.main-panel::before {
+  content: ''; position: absolute; inset: 0; z-index: 1;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 3px,
+    rgba(0,245,255,0.012) 3px, rgba(0,245,255,0.012) 4px
+  );
+  pointer-events: none; border-radius: inherit;
+}
+
+/* Panel top bar */
+.panel-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1rem; flex-shrink: 0; position: relative; z-index: 2;
+}
+.panel-title-text {
+  font-family: var(--font-display); font-size: 0.6rem;
+  letter-spacing: 0.2em; color: rgba(232,238,248,0.35);
+  text-transform: uppercase;
+}
+.panel-dots { display: flex; gap: 5px; }
+.pdot { width: 8px; height: 8px; border-radius: 50%; }
+.pd-r { background: #ff5f57; }
+.pd-y { background: #febc2e; }
+.pd-g { background: #28c840; }
+
+/* Panel body: modules column + SVG canvas */
+.panel-body {
+  display: flex; gap: 0.8rem;
+  flex: 1; min-height: 0;
+  position: relative; z-index: 2;
+}
+
+/* ── MODULE CARDS ─────────────────────────────────────────────── */
+.module-col {
+  display: flex; flex-direction: column; gap: 0.6rem;
+  width: clamp(155px, 35%, 205px); flex-shrink: 0;
+}
+
+.mod-card {
+  display: flex; flex-direction: column; gap: 0.2rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  cursor: pointer;
+  position: relative; overflow: hidden;
+  transition: box-shadow 0.3s, transform 0.3s;
+  flex: 1; /* fill equal height */
+}
+.mod-card:hover { transform: translateX(3px); }
+.mod-card::before {
+  content: ''; position: absolute; inset: 0;
+  opacity: 0.07; background: currentColor;
+  transition: opacity 0.3s;
+}
+.mod-card:hover::before { opacity: 0.14; }
+
+/* Color variants — one per service */
+.mc-bio    { color: var(--gold);   border-color: rgba(255,215,0,0.3); }
+.mc-neural { color: var(--cyan);   border-color: rgba(0,245,255,0.3); }
+.mc-quant  { color: var(--purple); border-color: rgba(199,125,255,0.3); }
+.mc-mind   { color: var(--green);  border-color: rgba(57,255,106,0.3); }
+
+.mc-sub  { font-size: 0.46rem; letter-spacing: 0.18em; opacity: 0.55; text-transform: uppercase; }
+.mc-name { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; }
+.mc-load { font-size: 0.5rem; opacity: 0.5; letter-spacing: 0.1em; }
+.mc-bar  {
+  height: 2px; border-radius: 1px;
+  background: rgba(255,255,255,0.08);
+  margin-top: 0.3rem; overflow: hidden;
+}
+.mc-fill {
+  height: 100%; border-radius: 1px;
+  background: currentColor; opacity: 0.7;
+  transition: width 1.2s ease;
+}
+.mc-icon {
+  position: absolute; right: 8px; top: 8px;
+  font-size: 1.1rem; opacity: 0.5;
+}
+
+/* ── SVG CANVAS AREA ─────────────────────────────────────────── */
+.svg-canvas { flex: 1; min-width: 0; }
+.svg-canvas svg { width: 100%; height: 100%; display: block; }
+
+/* Flow lines — dasharray set here, animation from shared.css dashFlow */
+.flow-line {
+  stroke-dasharray: 8 6;
+  animation: dashFlow 2s linear infinite;
+}
+
+/* ── STATUS BAR ──────────────────────────────────────────────── */
+.panel-status {
+  display: flex; align-items: center; gap: 1.2rem;
+  padding-top: 0.6rem; flex-shrink: 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(232,238,248,0.28);
+  position: relative; z-index: 2;
+}
+.status-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  flex-shrink: 0;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ── 3D NEURAL ORB (floats inside the panel, top-right corner) ── */
+/* Positioned absolute inside .hero-visual, on top of the panel   */
+.neural-orb-wrap {
+  position: absolute;
+  top: 50%; right: -30px;          /* slightly pokes out right edge */
+  transform: translateY(-55%);
+  width: 160px; height: 160px;
+  z-index: 3;
+  pointer-events: none;
+  perspective: 600px;
+}
+.neural-orb {
+  width: 160px; height: 160px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: spin3d 14s linear infinite;
+}
+/* Base ring style — each ring variant overrides size/color/angle */
+.orb-ring {
+  position: absolute; top: 50%; left: 50%;
+  border-radius: 50%;
+  border: 1.5px solid;
+  transform-style: preserve-3d;
+}
+.orb-ring-1 {
+  width: 160px; height: 160px;
+  margin-left: -80px; margin-top: -80px;
+  border-color: rgba(0,245,255,0.5);
+  transform: rotateX(0deg) rotateY(0deg);
+  box-shadow: 0 0 18px rgba(0,245,255,0.15);
+}
+.orb-ring-2 {
+  width: 160px; height: 160px;
+  margin-left: -80px; margin-top: -80px;
+  border-color: rgba(199,125,255,0.4);
+  transform: rotateX(60deg) rotateY(20deg);
+  box-shadow: 0 0 14px rgba(199,125,255,0.12);
+}
+.orb-ring-3 {
+  width: 160px; height: 160px;
+  margin-left: -80px; margin-top: -80px;
+  border-color: rgba(57,255,106,0.3);
+  transform: rotateX(-60deg) rotateY(-20deg);
+  box-shadow: 0 0 12px rgba(57,255,106,0.1);
+}
+/* Glowing core sphere */
+.orb-core {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px; height: 46px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%,
+    rgba(0,245,255,0.8) 0%,
+    rgba(0,245,255,0.1) 70%);
+  box-shadow:
+    0 0 28px rgba(0,245,255,0.7),
+    0 0 60px rgba(0,245,255,0.25),
+    inset 0 0 16px rgba(0,245,255,0.3);
+  animation: glowPulse 2.5s ease-in-out infinite;
+}
+/* Orbiting node dots */
+.orb-node {
+  position: absolute; border-radius: 50%;
+  width: 8px; height: 8px;
+}
+.orb-node-1 { top: -4px;    left: 50%;  margin-left: -4px;  background: var(--cyan);   box-shadow: 0 0 10px var(--cyan);   animation: pulse 1.8s 0s infinite; }
+.orb-node-2 { top: 50%;     left: -4px; margin-top:  -4px;  background: var(--purple); box-shadow: 0 0 10px var(--purple); animation: pulse 1.8s .45s infinite; }
+.orb-node-3 { bottom: -4px; left: 50%;  margin-left: -4px;  background: var(--green);  box-shadow: 0 0 10px var(--green);  animation: pulse 1.8s .9s infinite; }
+.orb-node-4 { top: 50%;     right: -4px; margin-top: -4px;  background: var(--gold);   box-shadow: 0 0 10px var(--gold);   animation: pulse 1.8s 1.35s infinite; }
+
+/* ── FLOATING MINI PERFORMANCE PANEL ────────────────────────── */
+.mini-perf {
+  position: absolute; right: -22px; top: 60px;
+  width: 150px; padding: 1rem;
+  background: rgba(4,13,26,0.94);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  animation: floatY 4s ease-in-out infinite;
+  z-index: 10;
+}
+.mp-title {
+  font-family: var(--font-display); font-size: 0.52rem;
+  letter-spacing: 0.18em; color: rgba(232,238,248,0.35);
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.mp-bar-row { margin-bottom: 0.45rem; }
+.mp-label   { font-size: 0.55rem; color: rgba(232,238,248,0.35); margin-bottom: 2px; }
+.mp-bar     { height: 3px; border-radius: 2px; background: rgba(255,255,255,0.07); overflow: hidden; }
+.mp-fill    { height: 100%; border-radius: 2px; }
+.mpf-c { background: var(--cyan);   width: 72%; box-shadow: 0 0 6px var(--cyan); }
+.mpf-p { background: var(--purple); width: 58%; box-shadow: 0 0 6px var(--purple); }
+.mpf-g { background: var(--green);  width: 89%; box-shadow: 0 0 6px var(--green); }
+.mp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; margin-top: 0.7rem; }
+.mp-stat-v {
+  font-family: var(--font-display); font-size: 0.88rem;
+  font-weight: 700; color: var(--cyan);
+}
+.mp-stat-l { font-size: 0.5rem; color: rgba(232,238,248,0.28); text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* ── RESPONSIVE ──────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 4rem;
+  }
+  .hero-visual { height: 360px; }
+  .mini-perf   { display: none; }
+  .neural-orb-wrap { display: none; } /* hide on tablet - saves space */
+}
+@media (max-width: 600px) {
+  .hero-h1   { font-size: 2rem; }
+  .stats-row { gap: 1.2rem; }
+  .module-col { width: 130px; }
+}
+</style>
+</head>
+<body data-page="home">
+
+<!-- ── SHARED BACKGROUND (defined in shared.css) ── -->
+<div class="bg-layer"></div>
+<div class="grid-overlay"></div>
+
+<!-- ── NAVBAR — built by shared.js buildNavbar() ── -->
+<nav id="navbar"></nav>
+
+<div class="page-body">
+
+  <!-- ════════════════ HERO SECTION ════════════════════════════ -->
+  <section class="hero">
+
+    <!-- ── LEFT: COPY ───────────────────────────────────────── -->
+    <div class="hero-copy">
+
+      <!-- Live badge -->
+      <div class="badge">
+        <span class="badge-dot"></span>
+        <span data-i18n="hero.badge">Project Kano 2040 — Live</span>
+      </div>
+
+      <!-- Headline: 3 lines with different color treatments -->
+      <h1 class="hero-h1">
+        <span class="h-dim"    data-i18n="hero.h1">The Future of</span>
+        <span class="h-white"  data-i18n="hero.h2">Neural AI</span>
+        <span class="h-accent" data-i18n="hero.h3">Starts Here.</span>
+      </h1>
+
+      <!-- Description -->
+      <p class="hero-desc" data-i18n="hero.desc">
+        NebulaForge is the world's first bio-neural AI platform — connecting quantum cognition,
+        pattern synthesis, and mind-link interfaces to build intelligence beyond silicon.
+      </p>
+
+      <!-- CTA buttons -->
+      <div class="hero-actions">
+        <a href="services.html" class="btn btn-primary" data-i18n="hero.btn1">Launch Platform</a>
+        <a href="about.html"    class="btn btn-ghost"   data-i18n="hero.btn2">Watch Demo ›</a>
+      </div>
+
+      <!-- Stats: injected by renderStats() from data.js -->
+      <div class="stats-row" id="statsRow"></div>
+
+    </div><!-- /hero-copy -->
+
+    <!-- ── RIGHT: VISUAL ─────────────────────────────────────── -->
+    <div class="hero-visual">
+
+      <!-- ① Main glass panel: module cards + SVG flow graph -->
+      <div class="main-panel">
+
+        <!-- Top bar -->
+        <div class="panel-topbar">
+          <span class="panel-title-text">Creation Canvas</span>
+          <div class="panel-dots">
+            <div class="pdot pd-r"></div>
+            <div class="pdot pd-y"></div>
+            <div class="pdot pd-g"></div>
+          </div>
+        </div>
+
+        <!-- Body: module column on the left, SVG on the right -->
+        <div class="panel-body">
+
+          <!-- Module cards — injected by renderModules() -->
+          <div class="module-col" id="moduleCols"></div>
+
+          <!-- SVG: animated lines + polyhedron wireframe -->
+          <div class="svg-canvas">
+            <svg viewBox="0 0 280 360" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Glow filter for nodes and shapes -->
+                <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="2.5" result="b"/>
+                  <feMerge>
+                    <feMergeNode in="b"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+                <!-- Polygon fill gradient -->
+                <radialGradient id="polyGrad" cx="50%" cy="40%" r="60%">
+                  <stop offset="0%"   stop-color="#00f5ff" stop-opacity="0.15"/>
+                  <stop offset="100%" stop-color="#c77dff" stop-opacity="0.04"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Lines: module ports → intermediate nodes -->
+              <!-- Each line has flow-line class = dashed + animated -->
+              <line x1="0" y1="55"  x2="115" y2="145" stroke="rgba(255,215,0,0.5)"   stroke-width="1.2" class="flow-line"/>
+              <line x1="0" y1="120" x2="115" y2="175" stroke="rgba(0,245,255,0.5)"   stroke-width="1.2" class="flow-line" style="animation-delay:-.4s"/>
+              <line x1="0" y1="195" x2="115" y2="205" stroke="rgba(199,125,255,0.5)" stroke-width="1.2" class="flow-line" style="animation-delay:-.8s"/>
+              <line x1="0" y1="265" x2="115" y2="235" stroke="rgba(57,255,106,0.5)"  stroke-width="1.2" class="flow-line" style="animation-delay:-1.2s"/>
+
+              <!-- Intermediate node dots -->
+              <circle cx="115" cy="145" r="4.5" fill="#ffd700" filter="url(#glow)"/>
+              <circle cx="115" cy="175" r="4.5" fill="#00f5ff" filter="url(#glow)"/>
+              <circle cx="115" cy="205" r="4.5" fill="#c77dff" filter="url(#glow)"/>
+              <circle cx="115" cy="235" r="4.5" fill="#39ff6a" filter="url(#glow)"/>
+
+              <!-- Lines: intermediate nodes → central hub -->
+              <line x1="115" y1="145" x2="175" y2="185" stroke="rgba(255,215,0,0.35)"   stroke-width="1" class="flow-line" style="animation-delay:-.2s"/>
+              <line x1="115" y1="175" x2="175" y2="185" stroke="rgba(0,245,255,0.35)"   stroke-width="1" class="flow-line" style="animation-delay:-.6s"/>
+              <line x1="115" y1="205" x2="175" y2="185" stroke="rgba(199,125,255,0.35)" stroke-width="1" class="flow-line" style="animation-delay:-1.0s"/>
+              <line x1="115" y1="235" x2="175" y2="185" stroke="rgba(57,255,106,0.35)"  stroke-width="1" class="flow-line" style="animation-delay:-1.4s"/>
+
+              <!-- Central neural hub -->
+              <circle cx="175" cy="185" r="16"
+                fill="rgba(0,245,255,0.08)"
+                stroke="rgba(0,245,255,0.45)" stroke-width="1.5"
+                filter="url(#glow)"/>
+              <circle cx="175" cy="185" r="6" fill="#00f5ff" filter="url(#glow)"/>
+
+              <!-- Polyhedron wireframe -->
+              <g filter="url(#glow)">
+                <polygon
+                  points="175,80 235,130 230,195 175,225 118,195 115,130"
+                  fill="url(#polyGrad)"
+                  stroke="rgba(0,245,255,0.3)" stroke-width="1"/>
+                <polygon
+                  points="175,95 225,138 220,190 175,215 128,190 125,138"
+                  fill="none"
+                  stroke="rgba(199,125,255,0.2)" stroke-width="1"/>
+                <!-- Internal diagonal edges -->
+                <line x1="175" y1="80"  x2="230" y2="195" stroke="rgba(0,245,255,0.15)"   stroke-width="0.8"/>
+                <line x1="235" y1="130" x2="115" y2="130" stroke="rgba(199,125,255,0.12)" stroke-width="0.8"/>
+                <line x1="175" y1="225" x2="175" y2="80"  stroke="rgba(57,255,106,0.12)"  stroke-width="0.8"/>
+                <!-- Vertex glow dots -->
+                <circle cx="175" cy="80"  r="4" fill="#00f5ff"/>
+                <circle cx="235" cy="130" r="3" fill="#c77dff"/>
+                <circle cx="230" cy="195" r="3" fill="#39ff6a"/>
+                <circle cx="175" cy="225" r="4" fill="#ffd700"/>
+                <circle cx="118" cy="195" r="3" fill="#00f5ff"/>
+                <circle cx="115" cy="130" r="3" fill="#c77dff"/>
+              </g>
+
+              <!-- Label -->
+              <text x="195" y="248"
+                font-family="Orbitron,monospace" font-size="7"
+                fill="rgba(255,255,255,0.25)" letter-spacing="2">CONSTRUCT</text>
+            </svg>
+          </div><!-- /svg-canvas -->
+        </div><!-- /panel-body -->
+
+        <!-- Status bar at bottom of panel -->
+        <div class="panel-status">
+          <span class="status-dot"></span>
+          <span>System Online</span>
+          <span>Creation Connector — Active</span>
+          <span style="margin-left:auto;color:rgba(0,245,255,0.35)">NF v4.0</span>
+        </div>
+
+      </div><!-- /main-panel -->
+
+      <!-- ② 3D rotating neural orb — floats on the right side -->
+      <div class="neural-orb-wrap">
+        <div class="neural-orb">
+          <!-- Three rings at different 3D angles -->
+          <div class="orb-ring orb-ring-1"></div>
+          <div class="orb-ring orb-ring-2"></div>
+          <div class="orb-ring orb-ring-3"></div>
+          <!-- Central glowing core -->
+          <div class="orb-core"></div>
+          <!-- Node dots at ring extremities -->
+          <div class="orb-node orb-node-1"></div>
+          <div class="orb-node orb-node-2"></div>
+          <div class="orb-node orb-node-3"></div>
+          <div class="orb-node orb-node-4"></div>
+        </div>
+      </div><!-- /neural-orb-wrap -->
+
+      <!-- ③ Floating mini performance panel -->
+      <div class="mini-perf">
+        <div class="mp-title">Performance</div>
+        <div class="mp-bar-row">
+          <div class="mp-label">Biosynth</div>
+          <div class="mp-bar"><div class="mp-fill mpf-c"></div></div>
+        </div>
+        <div class="mp-bar-row">
+          <div class="mp-label">Synaptic</div>
+          <div class="mp-bar"><div class="mp-fill mpf-p"></div></div>
+        </div>
+        <div class="mp-bar-row">
+          <div class="mp-label">Neural Link</div>
+          <div class="mp-bar"><div class="mp-fill mpf-g"></div></div>
+        </div>
+        <div class="mp-grid">
+          <div>
+            <div class="mp-stat-v">36K</div>
+            <div class="mp-stat-l">Nodes</div>
+          </div>
+          <div>
+            <div class="mp-stat-v" style="color:var(--purple)">315</div>
+            <div class="mp-stat-l">Patterns</div>
+          </div>
+        </div>
+      </div><!-- /mini-perf -->
+
+    </div><!-- /hero-visual -->
+  </section><!-- /hero -->
+</div><!-- /page-body -->
+
+<footer id="footer"></footer>
+
+<!-- ════ SCRIPTS — ORDER MATTERS: data.js → shared.js → inline ═══ -->
+<script src="data.js"></script>
+<script src="shared.js"></script>
+<script>
+// ── TRANSLATIONS (pulls from data.js HERO object) ──────────────
+// Keys match data-i18n attributes in the HTML above
+const TRANSLATIONS = {
+  en: { hero: {
+    badge: HERO.badge.en,    h1: HERO.headline1.en, h2: HERO.headline2.en,
+    h3: HERO.headline3.en,  desc: HERO.desc.en,
+    btn1: HERO.btn_primary.en, btn2: HERO.btn_ghost.en
+  }},
+  ar: { hero: {
+    badge: HERO.badge.ar,    h1: HERO.headline1.ar, h2: HERO.headline2.ar,
+    h3: HERO.headline3.ar,  desc: HERO.desc.ar,
+    btn1: HERO.btn_primary.ar, btn2: HERO.btn_ghost.ar
+  }},
+  fr: { hero: {
+    badge: HERO.badge.fr,    h1: HERO.headline1.fr, h2: HERO.headline2.fr,
+    h3: HERO.headline3.fr,  desc: HERO.desc.fr,
+    btn1: HERO.btn_primary.fr, btn2: HERO.btn_ghost.fr
+  }},
+  zh: { hero: {
+    badge: HERO.badge.zh,    h1: HERO.headline1.zh, h2: HERO.headline2.zh,
+    h3: HERO.headline3.zh,  desc: HERO.desc.zh,
+    btn1: HERO.btn_primary.zh, btn2: HERO.btn_ghost.zh
+  }}
+};
+
+// ── RENDER STATS ROW from data.js HERO.stats ──────────────────
+function renderStats(lang) {
+  const row = document.getElementById('statsRow');
+  if (!row) return;
+  row.innerHTML = HERO.stats.map(s => `
+    <div class="stat-item">
+      <div class="stat-num">${s.num}</div>
+      <div class="stat-label">${s.label[lang] || s.label.en}</div>
+    </div>`).join('');
+}
+
+// ── RENDER MODULE CARDS from data.js SERVICES ─────────────────
+// To add/remove cards: edit SERVICES array in data.js
+const MC_CLASSES = ['mc-bio', 'mc-neural', 'mc-quant', 'mc-mind'];
+function renderModules(lang) {
+  const col = document.getElementById('moduleCols');
+  if (!col) return;
+  col.innerHTML = SERVICES.map((svc, i) => `
+    <div class="mod-card ${MC_CLASSES[i] || ''}">
+      <span class="mc-sub">System Modules</span>
+      <span class="mc-name">${svc.title[lang] || svc.title.en}</span>
+      <span class="mc-load">Load: ${svc.load}</span>
+      <div class="mc-bar">
+        <div class="mc-fill" style="width:${svc.load}"></div>
+      </div>
+      <span class="mc-icon">${svc.icon}</span>
+    </div>`).join('');
+}
+
+// ── LANG CHANGE HOOK — called by shared.js when user switches lang ──
+function onLangChange(lang) {
+  renderStats(lang);
+  renderModules(lang);
+}
+
+// ── INITIAL RENDER ─────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  const lang = getLang();
+  renderStats(lang);
+  renderModules(lang);
+});
+</script>
+</body>
+</html>

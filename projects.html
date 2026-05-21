@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NebulaForge — Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Syne:wght@300;400;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+/* ── PROJECTS PAGE ─────────────────────────────────────────── */
+
+.projects-hero {
+  position: relative; z-index: 10;
+  padding: 7rem clamp(1.5rem, 7vw, 5rem) 3rem;
+  text-align: center;
+}
+.projects-hero .section-badge { margin-bottom: 1rem; }
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 900; letter-spacing: 0.04em; color: #fff;
+  margin-bottom: 1rem;
+}
+.page-title span {
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.page-sub { color: var(--muted); max-width: 500px; margin: 0 auto 2.5rem; font-size: 0.95rem; }
+
+/* Filter tabs */
+.filter-tabs {
+  display: flex; gap: 0.6rem; flex-wrap: wrap;
+  justify-content: center; margin-bottom: 3rem;
+}
+.filter-tab {
+  font-family: var(--font-display); font-size: 0.65rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.45rem 1.1rem; cursor: pointer;
+  border: 1px solid var(--border); color: var(--muted);
+  background: transparent; border-radius: 4px;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  clip-path: polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);
+}
+.filter-tab:hover, .filter-tab.active {
+  border-color: var(--cyan); color: var(--cyan);
+  background: rgba(0,245,255,0.06);
+}
+
+/* ── PROJECT CARDS GRID ────────────────────────────────────── */
+.projects-grid {
+  position: relative; z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  padding: 0 clamp(1.5rem, 7vw, 5rem) var(--sp-2xl);
+}
+
+.project-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  display: flex; flex-direction: column;
+}
+.project-card:hover {
+  border-color: rgba(0,245,255,0.25);
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.35);
+}
+
+/* Card thumbnail area — CSS art instead of images */
+.card-thumb {
+  height: 160px;
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.card-thumb::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--thumb-a,rgba(0,245,255,0.12)), var(--thumb-b,rgba(199,125,255,0.12)));
+}
+/* Grid pattern inside thumb */
+.card-thumb::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.card-thumb-icon {
+  position: relative; z-index: 2;
+  font-size: 3rem; filter: drop-shadow(0 0 16px currentColor);
+  animation: floatY 3s ease-in-out infinite;
+}
+
+/* Accent line at top of card using card color */
+.card-accent-line {
+  height: 2px; width: 100%;
+  background: var(--card-color, var(--cyan));
+  box-shadow: 0 0 12px var(--card-color, var(--cyan));
+}
+
+/* Card body */
+.card-body { padding: 1.3rem 1.4rem; flex: 1; display: flex; flex-direction: column; }
+
+.card-meta {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+.card-category {
+  font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--muted); padding: 0.2rem 0.6rem;
+  border: 1px solid var(--border); border-radius: 2px;
+}
+.card-year {
+  font-family: var(--font-display); font-size: 0.6rem;
+  color: rgba(232,238,248,0.25); letter-spacing: 0.1em;
+}
+
+.card-title {
+  font-family: var(--font-display); font-size: 0.9rem;
+  font-weight: 700; letter-spacing: 0.06em; color: #fff;
+  margin-bottom: 0.6rem; line-height: 1.3;
+}
+.card-desc {
+  font-size: 0.78rem; color: var(--muted); line-height: 1.65;
+  flex: 1;
+}
+
+.card-footer {
+  margin-top: 1.2rem; padding-top: 0.8rem;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.card-view-btn {
+  font-family: var(--font-display); font-size: 0.6rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--card-color, var(--cyan));
+  background: none; border: none; cursor: pointer;
+  display: flex; align-items: center; gap: 0.4rem;
+  transition: gap 0.2s;
+}
+.card-view-btn:hover { gap: 0.7rem; }
+.card-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--card-color, var(--cyan));
+  box-shadow: 0 0 8px var(--card-color, var(--cyan));
+}
+
+/* Responsive */
+@media (max-width: 1100px) { .projects-grid { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 680px)  { .projects-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-page="projects">
+<div class="bg-layer"></div>
+<div class="grid-overlay"></div>
+<nav id="navbar"></nav>
+
+<div class="page-body">
+
+  <!-- ══ PAGE HERO ════════════════════════════════════════════ -->
+  <div class="projects-hero">
+    <div class="section-badge">Project Portfolio</div>
+    <h1 class="page-title">Our <span>Work</span></h1>
+    <p class="page-sub" data-i18n="projects.sub">
+      Systems built at the edge of what's possible.
+      Each project is a new neural frontier.
+    </p>
+
+    <!-- Filter tabs — generated from unique categories -->
+    <div class="filter-tabs" id="filterTabs">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+
+  <!-- ══ PROJECTS GRID ════════════════════════════════════════ -->
+  <div class="projects-grid" id="projectsGrid">
+    <!-- Injected by JS from data.js PROJECTS array -->
+  </div>
+
+</div>
+<footer id="footer"></footer>
+
+<script src="data.js"></script>
+<script src="shared.js"></script>
+<script>
+const TRANSLATIONS = {
+  en: { projects: { sub: "Systems built at the edge of what's possible. Each project is a new neural frontier." } },
+  ar: { projects: { sub: "أنظمة مبنية على حافة الممكن. كل مشروع هو حدود عصبية جديدة." } },
+  fr: { projects: { sub: "Systèmes construits à la limite du possible. Chaque projet est une nouvelle frontière neurale." } },
+  zh: { projects: { sub: "在可能性边缘构建的系统。每个项目都是新的神经前沿。" } }
+};
+
+// Thumb gradient combos per card index
+const THUMB_GRADIENTS = [
+  ['rgba(0,245,255,0.14)','rgba(57,255,106,0.1)'],
+  ['rgba(255,215,0,0.14)','rgba(0,245,255,0.1)'],
+  ['rgba(199,125,255,0.14)','rgba(0,245,255,0.1)'],
+  ['rgba(57,255,106,0.14)','rgba(199,125,255,0.1)'],
+  ['rgba(255,107,107,0.14)','rgba(255,215,0,0.1)'],
+  ['rgba(255,215,0,0.14)','rgba(199,125,255,0.1)'],
+];
+
+let activeFilter = 'all';
+
+function renderProjects(lang, filter) {
+  const grid = document.getElementById('projectsGrid');
+  const filtered = filter === 'all'
+    ? PROJECTS
+    : PROJECTS.filter(p => (p.category[lang] || p.category.en) === filter);
+
+  grid.innerHTML = filtered.map((p, i) => {
+    const [ta, tb] = THUMB_GRADIENTS[i % THUMB_GRADIENTS.length];
+    return `
+    <div class="project-card reveal" style="--card-color:${p.color};--thumb-a:${ta};--thumb-b:${tb}">
+      <div class="card-accent-line"></div>
+      <div class="card-thumb">
+        <span class="card-thumb-icon">${p.tag}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="card-category">${p.category[lang] || p.category.en}</span>
+          <span class="card-year">${p.year}</span>
+        </div>
+        <div class="card-title">${p.title[lang] || p.title.en}</div>
+        <div class="card-desc">${p.desc[lang] || p.desc.en}</div>
+        <div class="card-footer">
+          <button class="card-view-btn">View Project →</button>
+          <div class="card-dot"></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  initScrollReveal();
+}
+
+function renderFilters(lang) {
+  const tabs = document.getElementById('filterTabs');
+  const cats = ['all', ...new Set(PROJECTS.map(p => p.category[lang] || p.category.en))];
+  const label = { en:'All', ar:'الكل', fr:'Tous', zh:'全部' };
+  tabs.innerHTML = cats.map(c => `
+    <button class="filter-tab ${c === activeFilter ? 'active' : ''}" data-cat="${c}">
+      ${c === 'all' ? (label[lang] || 'All') : c}
+    </button>`).join('');
+
+  tabs.querySelectorAll('.filter-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.dataset.cat;
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProjects(getLang(), activeFilter);
+    });
+  });
+}
+
+function onLangChange(lang) {
+  renderFilters(lang);
+  renderProjects(lang, activeFilter);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const lang = getLang();
+  renderFilters(lang);
+  renderProjects(lang, 'all');
+});
+</script>
+</body>
+</html>

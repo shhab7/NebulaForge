@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NebulaForge — Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Syne:wght@300;400;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+/* ── SERVICES PAGE ─────────────────────────────────────────── */
+
+.services-hero {
+  position: relative; z-index: 10;
+  padding: 7rem clamp(1.5rem, 7vw, 5rem) 3rem;
+  text-align: center;
+}
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 900; letter-spacing: 0.04em; color: #fff;
+  margin-bottom: 1rem;
+}
+.page-title span {
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.page-sub { color: var(--muted); max-width: 500px; margin: 0 auto; font-size: 0.95rem; }
+
+/* ── MAIN SERVICES GRID ────────────────────────────────────── */
+.services-section {
+  position: relative; z-index: 10;
+  padding: 2rem clamp(1.5rem, 7vw, 5rem) var(--sp-2xl);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+}
+
+.svc-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  backdrop-filter: blur(20px);
+  padding: 2.2rem 2rem;
+  display: flex; flex-direction: column; gap: 1rem;
+  position: relative; overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  cursor: default;
+}
+.svc-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+/* Glow corner */
+.svc-card::before {
+  content: '';
+  position: absolute; top: -60px; right: -60px;
+  width: 180px; height: 180px; border-radius: 50%;
+  background: radial-gradient(circle, var(--svc-color, var(--cyan)) 0%, transparent 70%);
+  opacity: 0.07; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.svc-card:hover::before { opacity: 0.14; }
+
+/* Accent top border on hover */
+.svc-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--svc-color, var(--cyan));
+  box-shadow: 0 0 12px var(--svc-color, var(--cyan));
+  opacity: 0; transition: opacity 0.3s;
+}
+.svc-card:hover::after { opacity: 1; }
+
+/* Icon circle */
+.svc-icon-wrap {
+  width: 58px; height: 58px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--svc-color, var(--cyan));
+  font-size: 1.6rem;
+  box-shadow: 0 0 18px rgba(0,0,0,0.3);
+  flex-shrink: 0;
+}
+
+.svc-header { display: flex; align-items: center; gap: 1rem; }
+
+.svc-title {
+  font-family: var(--font-display); font-size: 1rem;
+  font-weight: 700; letter-spacing: 0.06em; color: #fff;
+}
+.svc-id {
+  font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--svc-color, var(--cyan)); opacity: 0.7;
+}
+
+.svc-desc {
+  font-size: 0.87rem; color: var(--muted); line-height: 1.75;
+}
+
+/* Load bar */
+.svc-load-row {
+  display: flex; align-items: center; gap: 0.8rem; margin-top: 0.4rem;
+}
+.svc-load-label {
+  font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(232,238,248,0.3); white-space: nowrap;
+}
+.svc-load-bar {
+  flex: 1; height: 3px; border-radius: 2px;
+  background: rgba(255,255,255,0.07); overflow: hidden;
+}
+.svc-load-fill {
+  height: 100%; border-radius: 2px;
+  background: var(--svc-color, var(--cyan));
+  box-shadow: 0 0 8px var(--svc-color, var(--cyan));
+  width: 0; transition: width 1.2s ease;
+}
+.svc-load-val {
+  font-family: var(--font-display); font-size: 0.62rem;
+  color: var(--svc-color, var(--cyan)); letter-spacing: 0.08em;
+}
+
+/* ── PROCESS STEPS ─────────────────────────────────────────── */
+.process-section {
+  position: relative; z-index: 10;
+  padding: 0 clamp(1.5rem, 7vw, 5rem) var(--sp-2xl);
+}
+.steps-row {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0; position: relative;
+  margin-top: var(--sp-xl);
+}
+
+/* Connecting line between steps */
+.steps-row::before {
+  content: '';
+  position: absolute; top: 28px; left: 12.5%; right: 12.5%; height: 1px;
+  background: linear-gradient(90deg, var(--cyan), var(--purple), var(--green));
+  opacity: 0.3;
+}
+
+.step-item {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; padding: 0 1rem; position: relative;
+}
+.step-num {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 900; font-size: 1rem;
+  color: var(--cyan); border: 1px solid rgba(0,245,255,0.35);
+  background: rgba(0,245,255,0.07);
+  margin-bottom: 1rem; position: relative; z-index: 1;
+  box-shadow: 0 0 20px rgba(0,245,255,0.1);
+}
+.step-title {
+  font-family: var(--font-display); font-size: 0.75rem;
+  font-weight: 700; letter-spacing: 0.08em; color: #fff;
+  margin-bottom: 0.5rem;
+}
+.step-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+
+/* ── CTA BANNER ────────────────────────────────────────────── */
+.cta-banner {
+  position: relative; z-index: 10;
+  margin: 0 clamp(1.5rem, 7vw, 5rem) var(--sp-2xl);
+  padding: 3.5rem 3rem;
+  background: var(--glass);
+  border: 1px solid rgba(0,245,255,0.15);
+  border-radius: 18px; backdrop-filter: blur(24px);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 2rem; flex-wrap: wrap;
+  overflow: hidden;
+}
+.cta-banner::before {
+  content: '';
+  position: absolute; top: -80px; right: -80px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,245,255,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-text h3 {
+  font-family: var(--font-display); font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-weight: 900; color: #fff; letter-spacing: 0.04em; margin-bottom: 0.5rem;
+}
+.cta-text p { color: var(--muted); font-size: 0.92rem; max-width: 440px; }
+.cta-actions { display: flex; gap: 1rem; flex-shrink: 0; }
+
+@media (max-width: 900px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .steps-row { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .steps-row::before { display: none; }
+  .cta-banner { flex-direction: column; text-align: center; }
+  .cta-actions { justify-content: center; }
+}
+@media (max-width: 600px) {
+  .steps-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body data-page="services">
+<div class="bg-layer"></div>
+<div class="grid-overlay"></div>
+<nav id="navbar"></nav>
+
+<div class="page-body">
+
+  <!-- ══ PAGE HERO ════════════════════════════════════════════ -->
+  <div class="services-hero reveal">
+    <div class="section-badge">What We Offer</div>
+    <h1 class="page-title">Our <span>Services</span></h1>
+    <p class="page-sub" data-i18n="services.sub">
+      Four core modules. One unified neural platform. Built for teams that refuse to think inside the box.
+    </p>
+  </div>
+
+  <!-- ══ SERVICES GRID ════════════════════════════════════════ -->
+  <div class="services-section">
+    <div class="services-grid" id="servicesGrid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+
+  <!-- ══ PROCESS STEPS ════════════════════════════════════════ -->
+  <div class="process-section">
+    <div class="section-header">
+      <div class="section-badge">How It Works</div>
+      <h2 class="section-title">The <span>Process</span></h2>
+    </div>
+    <div class="steps-row" id="stepsRow">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+
+  <!-- ══ CTA BANNER ═══════════════════════════════════════════ -->
+  <div class="cta-banner reveal">
+    <div class="cta-text">
+      <h3 data-i18n="services.cta_title">Ready to forge your neural stack?</h3>
+      <p data-i18n="services.cta_sub">Get in touch and we'll design a custom integration across all four modules.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="contact.html" class="btn btn-primary" data-i18n="services.cta_btn1">Start a Project</a>
+      <a href="projects.html" class="btn btn-ghost"  data-i18n="services.cta_btn2">See Portfolio</a>
+    </div>
+  </div>
+
+</div>
+<footer id="footer"></footer>
+
+<script src="data.js"></script>
+<script src="shared.js"></script>
+<script>
+const TRANSLATIONS = {
+  en: { services: { sub: "Four core modules. One unified neural platform. Built for teams that refuse to think inside the box.", cta_title:"Ready to forge your neural stack?", cta_sub:"Get in touch and we'll design a custom integration across all four modules.", cta_btn1:"Start a Project", cta_btn2:"See Portfolio" } },
+  ar: { services: { sub: "أربعة وحدات أساسية. منصة عصبية موحدة. مبنية للفرق التي ترفض التفكير داخل الصندوق.", cta_title:"هل أنت مستعد لبناء مجموعتك العصبية؟", cta_sub:"تواصل معنا وسنصمم تكاملاً مخصصاً عبر الوحدات الأربعة.", cta_btn1:"ابدأ مشروعاً", cta_btn2:"عرض الأعمال" } },
+  fr: { services: { sub: "Quatre modules clés. Une plateforme neurale unifiée. Conçue pour les équipes qui refusent de penser dans la boîte.", cta_title:"Prêt à forger votre stack neural?", cta_sub:"Contactez-nous et nous concevrons une intégration personnalisée.", cta_btn1:"Démarrer un Projet", cta_btn2:"Voir le Portfolio" } },
+  zh: { services: { sub: "四个核心模块。一个统一的神经平台。为拒绝墨守成规的团队打造。", cta_title:"准备好锻造您的神经堆栈了吗？", cta_sub:"联系我们，我们将设计跨四个模块的定制集成方案。", cta_btn1:"开始项目", cta_btn2:"查看作品集" } }
+};
+
+const STEPS = [
+  { num:"01", title:{ en:"Consult",     ar:"التشاور",       fr:"Consultation",  zh:"咨询"     }, desc:{ en:"We analyze your needs and map the optimal neural architecture.", ar:"نحلل احتياجاتك ونرسم البنية العصبية المثلى.", fr:"Nous analysons vos besoins et cartographions l'architecture neurale optimale.", zh:"分析您的需求并规划最优神经架构。" } },
+  { num:"02", title:{ en:"Design",      ar:"التصميم",        fr:"Conception",    zh:"设计"     }, desc:{ en:"Custom module blueprints built around your workflow and scale.", ar:"مخططات وحدات مخصصة حول سير عملك وحجمك.", fr:"Plans de modules personnalisés autour de votre flux de travail.", zh:"围绕您的工作流程和规模构建定制模块蓝图。" } },
+  { num:"03", title:{ en:"Forge",       ar:"الصياغة",        fr:"Forge",         zh:"锻造"     }, desc:{ en:"Our engineers build and test the integrated neural system end-to-end.", ar:"يبني مهندسونا ويختبرون النظام العصبي المتكامل من البداية إلى النهاية.", fr:"Nos ingénieurs construisent et testent le système de bout en bout.", zh:"我们的工程师从头到尾构建和测试集成神经系统。" } },
+  { num:"04", title:{ en:"Deploy",      ar:"النشر",          fr:"Déploiement",   zh:"部署"     }, desc:{ en:"Live deployment with real-time monitoring and continuous optimization.", ar:"نشر مباشر مع مراقبة فورية وتحسين مستمر.", fr:"Déploiement en production avec surveillance en temps réel.", zh:"实时部署，持续监控与优化。" } },
+];
+
+function renderServices(lang) {
+  document.getElementById('servicesGrid').innerHTML = SERVICES.map((svc, i) => `
+    <div class="svc-card reveal" style="--svc-color:${svc.color};" data-delay="${i*0.1}">
+      <div class="svc-header">
+        <div class="svc-icon-wrap" style="border-color:${svc.color};box-shadow:0 0 20px ${svc.color}22;">${svc.icon}</div>
+        <div>
+          <div class="svc-id">Module — 0${i+1}</div>
+          <div class="svc-title">${svc.title[lang] || svc.title.en}</div>
+        </div>
+      </div>
+      <div class="svc-desc">${svc.desc[lang] || svc.desc.en}</div>
+      <div class="svc-load-row">
+        <span class="svc-load-label">Synaptic Load</span>
+        <div class="svc-load-bar"><div class="svc-load-fill" data-width="${svc.load}" style="background:${svc.color};box-shadow:0 0 8px ${svc.color};"></div></div>
+        <span class="svc-load-val">${svc.load}</span>
+      </div>
+    </div>`).join('');
+
+  // Animate load bars after paint
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      document.querySelectorAll('.svc-load-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width;
+      });
+    }, 400);
+  });
+  initScrollReveal();
+}
+
+function renderSteps(lang) {
+  document.getElementById('stepsRow').innerHTML = STEPS.map(s => `
+    <div class="step-item reveal">
+      <div class="step-num">${s.num}</div>
+      <div class="step-title">${s.title[lang] || s.title.en}</div>
+      <div class="step-desc">${s.desc[lang] || s.desc.en}</div>
+    </div>`).join('');
+  initScrollReveal();
+}
+
+function onLangChange(lang) {
+  renderServices(lang);
+  renderSteps(lang);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const lang = getLang();
+  renderServices(lang);
+  renderSteps(lang);
+});
+</script>
+</body>
+</html>

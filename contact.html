@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NebulaForge — Contact</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Syne:wght@300;400;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+/* ── CONTACT PAGE ─────────────────────────────────────────── */
+
+.contact-wrap {
+  position: relative; z-index: 10;
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: start;
+  padding: 7rem clamp(1.5rem, 7vw, 5rem) var(--sp-2xl);
+}
+
+/* ── LEFT: INFO ────────────────────────────────────────────── */
+.contact-info { max-width: 480px; }
+.page-eyebrow {
+  font-family: var(--font-display); font-size: 0.62rem;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--cyan); margin-bottom: 1rem; display: block;
+}
+.contact-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900; line-height: 1.1; letter-spacing: 0.03em;
+  color: #fff; margin-bottom: 0.7rem;
+}
+.contact-title span {
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.contact-sub {
+  color: var(--muted); line-height: 1.75; margin-bottom: 2.5rem;
+  font-size: 0.95rem;
+}
+
+/* Info cards */
+.info-cards { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2.5rem; }
+.info-card {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.1rem 1.3rem;
+  background: var(--glass); border: 1px solid var(--border);
+  border-radius: 10px; backdrop-filter: blur(16px);
+  transition: border-color 0.3s;
+}
+.info-card:hover { border-color: rgba(0,245,255,0.2); }
+.info-icon {
+  width: 40px; height: 40px; border-radius: 8px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  background: rgba(0,245,255,0.07);
+  border: 1px solid rgba(0,245,255,0.2);
+}
+.info-label { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.info-val   { font-size: 0.85rem; color: var(--text); margin-top: 0.1rem; }
+
+/* Signal visual — CSS animated rings */
+.signal-visual {
+  position: relative; width: 180px; height: 180px;
+  margin: 1rem 0;
+}
+.signal-ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(0,245,255,0.2);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  animation: signalExpand 3s ease-out infinite;
+}
+.sr1 { width: 50px;  height: 50px;  animation-delay: 0s; }
+.sr2 { width: 90px;  height: 90px;  animation-delay: 0.7s; }
+.sr3 { width: 130px; height: 130px; animation-delay: 1.4s; }
+.sr4 { width: 170px; height: 170px; animation-delay: 2.1s; }
+@keyframes signalExpand {
+  0%   { opacity: 0.8; transform: translate(-50%,-50%) scale(0.6); }
+  100% { opacity: 0;   transform: translate(-50%,-50%) scale(1.2); }
+}
+.signal-center {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 40px; height: 40px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,245,255,0.9), rgba(0,245,255,0.2));
+  box-shadow: 0 0 30px rgba(0,245,255,0.6);
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* ── RIGHT: FORM ───────────────────────────────────────────── */
+.contact-form-wrap {
+  position: sticky; top: 88px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 18px; backdrop-filter: blur(24px);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  box-shadow: 0 0 60px rgba(0,0,0,0.3);
+}
+
+.form-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.8rem; padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.form-title {
+  font-family: var(--font-display); font-size: 0.75rem;
+  letter-spacing: 0.16em; text-transform: uppercase; color: rgba(232,238,248,0.5);
+}
+.form-status {
+  display: flex; align-items: center; gap: 0.4rem;
+  font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green);
+}
+.form-status-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green); box-shadow: 0 0 8px var(--green);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Form fields */
+.form-group { margin-bottom: 1.2rem; }
+.form-label {
+  display: block; font-size: 0.62rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem;
+}
+.form-input, .form-textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 6px; padding: 0.75rem 1rem;
+  color: var(--text); font-family: var(--font-body); font-size: 0.88rem;
+  outline: none; resize: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.form-input:focus, .form-textarea:focus {
+  border-color: rgba(0,245,255,0.4);
+  box-shadow: 0 0 0 3px rgba(0,245,255,0.06);
+}
+.form-input::placeholder, .form-textarea::placeholder { color: rgba(232,238,248,0.2); }
+.form-textarea { height: 130px; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.form-submit {
+  width: 100%; padding: 1rem;
+  font-family: var(--font-display); font-size: 0.75rem;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: #fff; cursor: pointer;
+  background: linear-gradient(135deg, rgba(0,245,255,0.18), rgba(199,125,255,0.18));
+  border: 1px solid var(--cyan);
+  clip-path: polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+  transition: box-shadow 0.3s, background 0.3s;
+  margin-top: 0.5rem;
+}
+.form-submit:hover {
+  box-shadow: 0 0 30px rgba(0,245,255,0.3);
+  background: linear-gradient(135deg, rgba(0,245,255,0.28), rgba(199,125,255,0.28));
+}
+
+/* Success message */
+.form-success {
+  display: none; text-align: center; padding: 2rem 1rem;
+}
+.form-success.show { display: block; }
+.success-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+.success-title {
+  font-family: var(--font-display); font-size: 1rem; color: var(--green);
+  letter-spacing: 0.1em; margin-bottom: 0.5rem;
+}
+.success-msg { color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 900px) {
+  .contact-wrap { grid-template-columns: 1fr; }
+  .contact-form-wrap { position: static; }
+  .signal-visual { margin: 1.5rem auto; }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body data-page="contact">
+<div class="bg-layer"></div>
+<div class="grid-overlay"></div>
+<nav id="navbar"></nav>
+
+<div class="page-body">
+  <div class="contact-wrap">
+
+    <!-- ══ LEFT: INFO ══════════════════════════════════════════ -->
+    <div class="contact-info reveal">
+      <span class="page-eyebrow">// Open a Channel</span>
+      <h1 class="contact-title" data-i18n="contact.title">Let's <span>Connect</span></h1>
+      <p class="contact-sub" data-i18n="contact.sub">
+        Whether you're exploring a partnership, building something new,
+        or just curious what NebulaForge can do for you — we're listening.
+      </p>
+
+      <!-- Animated signal visual -->
+      <div class="signal-visual">
+        <div class="signal-ring sr1"></div>
+        <div class="signal-ring sr2"></div>
+        <div class="signal-ring sr3"></div>
+        <div class="signal-ring sr4"></div>
+        <div class="signal-center"></div>
+      </div>
+
+      <!-- Info cards -->
+      <div class="info-cards" id="infoCards">
+        <div class="info-card">
+          <div class="info-icon">📡</div>
+          <div>
+            <div class="info-label" data-i18n="contact.email_label">Email</div>
+            <div class="info-val">hello@nebulaforge.ai</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label" data-i18n="contact.location_label">Location</div>
+            <div class="info-val" data-i18n="contact.location_val">Quantum District, Neo Tokyo · 2040</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">⚡</div>
+          <div>
+            <div class="info-label" data-i18n="contact.response_label">Response Time</div>
+            <div class="info-val" data-i18n="contact.response_val">Within 24 neural cycles</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ RIGHT: FORM ══════════════════════════════════════════ -->
+    <div class="contact-form-wrap reveal" style="transition-delay:.15s">
+      <div class="form-header">
+        <span class="form-title" data-i18n="contact.form_title">Transmission Form</span>
+        <div class="form-status">
+          <div class="form-status-dot"></div>
+          <span data-i18n="contact.form_status">Channel Open</span>
+        </div>
+      </div>
+
+      <!-- Form (JS handles submit, no page reload) -->
+      <div id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-i18n="contact.field_name">Full Name</label>
+            <input type="text" class="form-input" id="fieldName" data-i18n-ph="contact.ph_name" placeholder="Your name"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="contact.field_email">Email</label>
+            <input type="email" class="form-input" id="fieldEmail" data-i18n-ph="contact.ph_email" placeholder="you@example.com"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="contact.field_subject">Subject</label>
+          <input type="text" class="form-input" id="fieldSubject" data-i18n-ph="contact.ph_subject" placeholder="What's this about?"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="contact.field_msg">Message</label>
+          <textarea class="form-textarea" id="fieldMsg" data-i18n-ph="contact.ph_msg" placeholder="Describe your project or inquiry..."></textarea>
+        </div>
+        <button class="form-submit" id="submitBtn" data-i18n="contact.send">Send Signal</button>
+      </div>
+
+      <!-- Success state -->
+      <div class="form-success" id="formSuccess">
+        <div class="success-icon">✅</div>
+        <div class="success-title" data-i18n="contact.success_title">Signal Received</div>
+        <div class="success-msg" data-i18n="contact.success_msg">
+          We'll respond within 24 neural cycles. Stay in orbit.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<footer id="footer"></footer>
+
+<script src="data.js"></script>
+<script src="shared.js"></script>
+<script>
+const TRANSLATIONS = {
+  en: { contact: {
+    title:"Let's Connect", sub:"Whether you're exploring a partnership, building something new, or just curious — we're listening.",
+    email_label:"Email", location_label:"Location", location_val:"Quantum District, Neo Tokyo · 2040",
+    response_label:"Response Time", response_val:"Within 24 neural cycles",
+    form_title:"Transmission Form", form_status:"Channel Open",
+    field_name:"Full Name", field_email:"Email", field_subject:"Subject", field_msg:"Message",
+    ph_name:"Your name", ph_email:"you@example.com", ph_subject:"What's this about?", ph_msg:"Describe your project...",
+    send:"Send Signal", success_title:"Signal Received", success_msg:"We'll respond within 24 neural cycles. Stay in orbit."
+  }},
+  ar: { contact: {
+    title:"لنتواصل", sub:"سواء كنت تستكشف شراكة أو تبني شيئاً جديداً أو فضولياً — نحن نستمع.",
+    email_label:"البريد الإلكتروني", location_label:"الموقع", location_val:"حي الكم، طوكيو الجديدة · 2040",
+    response_label:"وقت الاستجابة", response_val:"خلال 24 دورة عصبية",
+    form_title:"نموذج الإرسال", form_status:"القناة مفتوحة",
+    field_name:"الاسم الكامل", field_email:"البريد الإلكتروني", field_subject:"الموضوع", field_msg:"الرسالة",
+    ph_name:"اسمك", ph_email:"you@example.com", ph_subject:"ما هذا الأمر؟", ph_msg:"صف مشروعك...",
+    send:"أرسل الإشارة", success_title:"تم استلام الإشارة", success_msg:"سنرد خلال 24 دورة عصبية. ابق في المدار."
+  }},
+  fr: { contact: {
+    title:"Connectons-nous", sub:"Que vous exploriez un partenariat, construisiez quelque chose de nouveau, ou soyez simplement curieux — nous écoutons.",
+    email_label:"Email", location_label:"Localisation", location_val:"Quantum District, Néo Tokyo · 2040",
+    response_label:"Délai de Réponse", response_val:"Sous 24 cycles neuraux",
+    form_title:"Formulaire de Transmission", form_status:"Canal Ouvert",
+    field_name:"Nom Complet", field_email:"Email", field_subject:"Sujet", field_msg:"Message",
+    ph_name:"Votre nom", ph_email:"vous@exemple.com", ph_subject:"De quoi s'agit-il?", ph_msg:"Décrivez votre projet...",
+    send:"Envoyer le Signal", success_title:"Signal Reçu", success_msg:"Nous répondrons sous 24 cycles neuraux. Restez en orbite."
+  }},
+  zh: { contact: {
+    title:"建立连接", sub:"无论您是在探索合作关系、构建新事物，还是只是好奇——我们在听。",
+    email_label:"邮箱", location_label:"位置", location_val:"量子区，新东京 · 2040",
+    response_label:"响应时间", response_val:"24个神经周期内",
+    form_title:"传输表单", form_status:"频道已开放",
+    field_name:"全名", field_email:"邮箱", field_subject:"主题", field_msg:"消息",
+    ph_name:"您的姓名", ph_email:"you@example.com", ph_subject:"关于什么？", ph_msg:"描述您的项目...",
+    send:"发送信号", success_title:"信号已接收", success_msg:"我们将在24个神经周期内回复。保持在轨道上。"
+  }}
+};
+
+// Update placeholders on lang change
+function updatePlaceholders(lang) {
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const keys = el.getAttribute('data-i18n-ph').split('.');
+    let val = TRANSLATIONS[lang];
+    keys.forEach(k => { val = val ? val[k] : undefined; });
+    if (val) el.placeholder = val;
+  });
+}
+
+function onLangChange(lang) { updatePlaceholders(lang); }
+
+// Form submit handler (no page reload)
+document.getElementById('submitBtn').addEventListener('click', () => {
+  const name    = document.getElementById('fieldName').value.trim();
+  const email   = document.getElementById('fieldEmail').value.trim();
+  const subject = document.getElementById('fieldSubject').value.trim();
+  const msg     = document.getElementById('fieldMsg').value.trim();
+  if (!name || !email || !msg) return;
+
+  // Here you'd POST to your backend/API
+  // For now: show success state
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formSuccess').classList.add('show');
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  updatePlaceholders(getLang());
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NebulaForge — About</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Syne:wght@300;400;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+/* ── ABOUT PAGE STYLES ─────────────────────────────────────── */
+
+/* Page hero */
+.about-hero {
+  position: relative; z-index: 10;
+  padding: 7rem clamp(1.5rem, 7vw, 5rem) 4rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+}
+.about-hero-left { max-width: 540px; }
+.page-eyebrow {
+  font-family: var(--font-display); font-size: 0.62rem;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--cyan); margin-bottom: 1rem; display: block;
+}
+.about-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900; line-height: 1.1;
+  letter-spacing: 0.03em; color: #fff;
+  margin-bottom: 0.6rem;
+}
+.about-subtitle {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  color: var(--cyan); margin-bottom: 1.5rem;
+  font-style: italic;
+}
+.about-story {
+  color: var(--muted); line-height: 1.85;
+  font-size: clamp(0.87rem, 1vw, 0.97rem);
+  margin-bottom: 2rem;
+}
+.about-actions { display: flex; gap: 1rem; }
+
+/* ─── 3D CSS BRAIN VISUAL ─────────────────────────────────── */
+.brain-stage {
+  position: relative;
+  width: 100%; min-height: 400px;
+  display: flex; align-items: center; justify-content: center;
+  perspective: 800px;
+}
+.brain-3d {
+  position: relative; width: 260px; height: 260px;
+  transform-style: preserve-3d;
+  animation: spin3d 16s linear infinite;
+}
+
+/* Multiple rings at different angles for a "neural sphere" look */
+.b-ring {
+  position: absolute; top: 50%; left: 50%;
+  border-radius: 50%; border: 1.5px solid;
+  transform-style: preserve-3d;
+}
+.b-ring-1 { width:260px;height:260px; margin:-130px 0 0 -130px; border-color:rgba(0,245,255,0.5);  transform:rotateX(0deg) rotateY(0deg);  }
+.b-ring-2 { width:260px;height:260px; margin:-130px 0 0 -130px; border-color:rgba(199,125,255,0.4); transform:rotateX(65deg) rotateY(25deg);}
+.b-ring-3 { width:260px;height:260px; margin:-130px 0 0 -130px; border-color:rgba(57,255,106,0.35); transform:rotateX(-65deg) rotateY(-25deg);}
+.b-ring-4 { width:200px;height:200px; margin:-100px 0 0 -100px; border-color:rgba(255,215,0,0.3);   transform:rotateX(30deg) rotateY(60deg); }
+.b-ring-5 { width:200px;height:200px; margin:-100px 0 0 -100px; border-color:rgba(0,245,255,0.25);  transform:rotateX(-30deg) rotateY(-60deg); }
+
+/* Inner glowing core */
+.b-core {
+  position: absolute; top:50%; left:50%;
+  transform: translate(-50%,-50%);
+  width: 70px; height: 70px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(0,245,255,0.8), rgba(0,245,255,0.05) 75%);
+  box-shadow: 0 0 40px rgba(0,245,255,0.7), 0 0 90px rgba(0,245,255,0.2);
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Node dots */
+.b-node {
+  position: absolute; border-radius: 50%;
+  width: 10px; height: 10px; margin: -5px;
+}
+.bn1 { top:-5px; left:50%; background:var(--cyan);   box-shadow:0 0 14px var(--cyan);   animation:pulse 2s 0s infinite; }
+.bn2 { bottom:-5px; left:50%; background:var(--purple); box-shadow:0 0 14px var(--purple); animation:pulse 2s .5s infinite; }
+.bn3 { top:50%; left:-5px;  background:var(--green);  box-shadow:0 0 14px var(--green);  animation:pulse 2s 1s infinite; }
+.bn4 { top:50%; right:-5px; background:var(--gold);   box-shadow:0 0 14px var(--gold);   animation:pulse 2s 1.5s infinite; }
+
+/* Connection lines floating around (SVG overlay) */
+.brain-svg-overlay {
+  position: absolute; inset: 0; pointer-events: none;
+}
+
+/* ── STATS STRIP ───────────────────────────────────────────── */
+.stats-strip {
+  position: relative; z-index: 10;
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 1px; background: var(--border);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  margin: 0 0 0 0;
+}
+.strip-stat {
+  background: var(--bg);
+  padding: 2rem clamp(1rem, 3vw, 2.5rem);
+  text-align: center;
+  transition: background 0.3s;
+}
+.strip-stat:hover { background: rgba(0,245,255,0.03); }
+.strip-num {
+  font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 900; color: var(--cyan);
+  text-shadow: 0 0 24px rgba(0,245,255,0.4);
+}
+.strip-label {
+  font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); margin-top: 0.3rem;
+}
+
+/* ── VALUES ────────────────────────────────────────────────── */
+.values-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem;
+  margin-top: var(--sp-xl);
+}
+.value-card {
+  padding: 2rem 1.6rem;
+  border-radius: 14px;
+  background: var(--glass); border: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  transition: border-color 0.3s, transform 0.3s;
+  text-align: center;
+}
+.value-card:hover { border-color: rgba(0,245,255,0.25); transform: translateY(-4px); }
+.value-icon { font-size: 2rem; margin-bottom: 0.9rem; }
+.value-title {
+  font-family: var(--font-display); font-size: 0.82rem;
+  font-weight: 700; letter-spacing: 0.08em; color: #fff;
+  margin-bottom: 0.6rem;
+}
+.value-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+
+/* ── TEAM ──────────────────────────────────────────────────── */
+.team-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 1.2rem;
+  margin-top: var(--sp-xl);
+}
+.team-card {
+  background: var(--glass); border: 1px solid var(--border);
+  border-radius: 14px; padding: 1.8rem 1.2rem;
+  text-align: center; backdrop-filter: blur(20px);
+  transition: border-color 0.3s, transform 0.3s;
+}
+.team-card:hover { border-color: rgba(0,245,255,0.25); transform: translateY(-5px); }
+.avatar {
+  width: 68px; height: 68px; border-radius: 50%;
+  background: linear-gradient(135deg, rgba(0,245,255,0.2), rgba(199,125,255,0.2));
+  border: 2px solid rgba(0,245,255,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 1rem; font-weight: 900;
+  color: var(--cyan); margin: 0 auto 1rem;
+  box-shadow: 0 0 20px rgba(0,245,255,0.15);
+}
+.team-name {
+  font-family: var(--font-display); font-size: 0.75rem;
+  font-weight: 700; letter-spacing: 0.08em; color: #fff;
+  margin-bottom: 0.35rem;
+}
+.team-role { font-size: 0.72rem; color: var(--muted); line-height: 1.5; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .about-hero { grid-template-columns: 1fr; }
+  .stats-strip { grid-template-columns: repeat(2,1fr); }
+  .values-grid { grid-template-columns: 1fr 1fr; }
+  .team-grid   { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .values-grid { grid-template-columns: 1fr; }
+  .team-grid   { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body data-page="about">
+<div class="bg-layer"></div>
+<div class="grid-overlay"></div>
+<nav id="navbar"></nav>
+
+<div class="page-body">
+
+  <!-- ══ PAGE HERO ════════════════════════════════════════════ -->
+  <div class="about-hero">
+    <div class="about-hero-left reveal">
+      <span class="page-eyebrow">// About NebulaForge</span>
+      <h1 class="about-title" data-i18n="about.title">About NebulaForge</h1>
+      <p class="about-subtitle" data-i18n="about.subtitle">We build minds, not just models.</p>
+      <p class="about-story" data-i18n="about.story">
+        Founded in the shadows of a quantum lab in 2038, NebulaForge was born from a single obsession:
+        what if artificial intelligence could feel the weight of a decision the way humans do?
+        Our team of 140 researchers, engineers, and neuroscientists work at the edge of what's possible —
+        fusing biology, quantum physics, and machine learning into systems that don't just compute, but comprehend.
+      </p>
+      <div class="about-actions">
+        <a href="services.html" class="btn btn-primary">Our Services</a>
+        <a href="contact.html"  class="btn btn-ghost">Work With Us</a>
+      </div>
+    </div>
+
+    <!-- 3D Brain Visual -->
+    <div class="brain-stage reveal">
+      <div class="brain-3d">
+        <!-- Rings -->
+        <div class="b-ring b-ring-1"></div>
+        <div class="b-ring b-ring-2"></div>
+        <div class="b-ring b-ring-3"></div>
+        <div class="b-ring b-ring-4"></div>
+        <div class="b-ring b-ring-5"></div>
+        <!-- Core -->
+        <div class="b-core"></div>
+        <!-- Nodes on ring 1 -->
+        <div class="b-node bn1"></div>
+        <div class="b-node bn2"></div>
+        <div class="b-node bn3"></div>
+        <div class="b-node bn4"></div>
+      </div>
+
+      <!-- SVG lines overlay -->
+      <svg class="brain-svg-overlay" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="g2"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <!-- Random-looking connection lines -->
+        <line x1="200" y1="70"  x2="320" y2="160" stroke="rgba(0,245,255,0.3)"   stroke-width="1" stroke-dasharray="6 5" style="animation:dashFlow 2s linear infinite"/>
+        <line x1="200" y1="70"  x2="80"  y2="160" stroke="rgba(199,125,255,0.25)" stroke-width="1" stroke-dasharray="6 5" style="animation:dashFlow 2.2s linear infinite"/>
+        <line x1="320" y1="240" x2="200" y2="330" stroke="rgba(57,255,106,0.25)"  stroke-width="1" stroke-dasharray="6 5" style="animation:dashFlow 1.8s linear infinite"/>
+        <line x1="80"  y1="240" x2="200" y2="330" stroke="rgba(255,215,0,0.2)"    stroke-width="1" stroke-dasharray="6 5" style="animation:dashFlow 2.4s linear infinite"/>
+        <!-- Corner nodes -->
+        <circle cx="80"  cy="160" r="5" fill="#c77dff" filter="url(#g2)"/>
+        <circle cx="320" cy="160" r="5" fill="#00f5ff" filter="url(#g2)"/>
+        <circle cx="80"  cy="240" r="5" fill="#39ff6a" filter="url(#g2)"/>
+        <circle cx="320" cy="240" r="5" fill="#ffd700" filter="url(#g2)"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ══ STATS STRIP ══════════════════════════════════════════ -->
+  <div class="stats-strip">
+    <div class="strip-stat reveal">
+      <div class="strip-num">140+</div>
+      <div class="strip-label" data-i18n="about.stat1">Researchers</div>
+    </div>
+    <div class="strip-stat reveal" style="transition-delay:.1s">
+      <div class="strip-num">36K</div>
+      <div class="strip-label" data-i18n="about.stat2">Neural Nodes</div>
+    </div>
+    <div class="strip-stat reveal" style="transition-delay:.2s">
+      <div class="strip-num">99.7%</div>
+      <div class="strip-label" data-i18n="about.stat3">Accuracy Rate</div>
+    </div>
+    <div class="strip-stat reveal" style="transition-delay:.3s">
+      <div class="strip-num">2038</div>
+      <div class="strip-label" data-i18n="about.stat4">Founded</div>
+    </div>
+  </div>
+
+  <!-- ══ VALUES ═══════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-badge">Core Values</div>
+      <h2 class="section-title">What <span>Drives</span> Us</h2>
+    </div>
+    <div class="values-grid" id="valuesGrid">
+      <!-- Injected by JS -->
+    </div>
+  </section>
+
+  <!-- ══ TEAM ═════════════════════════════════════════════════ -->
+  <section class="section" style="padding-top:0">
+    <div class="section-header">
+      <div class="section-badge">The Team</div>
+      <h2 class="section-title">Minds <span>Behind</span> the Machine</h2>
+    </div>
+    <div class="team-grid" id="teamGrid">
+      <!-- Injected by JS -->
+    </div>
+  </section>
+
+</div><!-- /page-body -->
+<footer id="footer"></footer>
+
+<script src="data.js"></script>
+<script src="shared.js"></script>
+<script>
+const TRANSLATIONS = {
+  en: {
+    about: {
+      title: ABOUT.title.en, subtitle: ABOUT.subtitle.en, story: ABOUT.story.en,
+      stat1:"Researchers", stat2:"Neural Nodes", stat3:"Accuracy Rate", stat4:"Founded"
+    }
+  },
+  ar: {
+    about: {
+      title: ABOUT.title.ar, subtitle: ABOUT.subtitle.ar, story: ABOUT.story.ar,
+      stat1:"باحثون", stat2:"العقد العصبية", stat3:"معدل الدقة", stat4:"تأسست"
+    }
+  },
+  fr: {
+    about: {
+      title: ABOUT.title.fr, subtitle: ABOUT.subtitle.fr, story: ABOUT.story.fr,
+      stat1:"Chercheurs", stat2:"Nœuds Neuraux", stat3:"Taux de Précision", stat4:"Fondée"
+    }
+  },
+  zh: {
+    about: {
+      title: ABOUT.title.zh, subtitle: ABOUT.subtitle.zh, story: ABOUT.story.zh,
+      stat1:"研究人员", stat2:"神经节点", stat3:"准确率", stat4:"成立"
+    }
+  }
+};
+
+function renderValues(lang) {
+  document.getElementById('valuesGrid').innerHTML = ABOUT.values.map(v => `
+    <div class="value-card reveal">
+      <div class="value-icon">${v.icon}</div>
+      <div class="value-title">${v.title[lang] || v.title.en}</div>
+      <div class="value-desc">${v.desc[lang] || v.desc.en}</div>
+    </div>`).join('');
+  initScrollReveal();
+}
+
+function renderTeam(lang) {
+  document.getElementById('teamGrid').innerHTML = ABOUT.team.map(m => `
+    <div class="team-card reveal">
+      <div class="avatar">${m.avatar}</div>
+      <div class="team-name">${m.name}</div>
+      <div class="team-role">${m.role[lang] || m.role.en}</div>
+    </div>`).join('');
+  initScrollReveal();
+}
+
+function onLangChange(lang) {
+  renderValues(lang);
+  renderTeam(lang);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const lang = getLang();
+  renderValues(lang);
+  renderTeam(lang);
+});
+</script>
+</body>
+</html>
